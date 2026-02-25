@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JU Transport - Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="navbar-brand">🚌 JU <span>Transport</span></div>
+      <div class="navbar-links">
+        <a href="#" onclick="switchSection('search')">Search</a>
+        <a href="#" onclick="switchSection('staff')">Staff</a>
+        <a href="#" onclick="switchSection('studentBus')">Student Bus</a>
+        <a href="#" onclick="switchSection('teacherBus')">Teacher Bus</a>
+        <a href="#" onclick="switchSection('notifications')">Notifications</a>
+        <a href="#" onclick="switchSection('complaints')">Complaints</a>
+        <a href="#" onclick="logout()" class="logout-btn">Logout</a>
+      </div>
+    </nav>
+
+    <section id="searchSection" class="section active">
+      <div
+        class="hero-section"
+        style="
+          background:
+            linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.4)),
+            url(&quot;https://bdtickets.com/images/banner/banner-bus.webp&quot;)
+              no-repeat center center/cover;
+        "
+      >
+        <h1>Safe Journey, Aesthetic Travels</h1>
+      </div>
+
+      <div class="search-card-container">
+        <div class="card-tabs">
+          <div class="tab-active">🚌 BUS ROUTES</div>
+        </div>
+        <div class="search-form-row">
+          <div class="input-box">
+            <label>Going To</label>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Enter Destination"
+            />
+          </div>
+          <button onclick="searchBus()" class="btn-search-bdt">
+            Search Bus
+          </button>
+        </div>
+        <div class="trending-searches">
+          <span style="font-size: 0.8rem; color: #666">Trending:</span>
+          <span class="tag" onclick="quickFill('Uttara')">Uttara</span>
+          <span class="tag" onclick="quickFill('Mirpur')">Mirpur</span>
+          <span class="tag" onclick="quickFill('Bangobazar')">Bangobazar</span>
+          <span class="tag" onclick="quickFill('Chandra')">Chandra</span>
+        </div>
+      </div>
+
+      <div class="dashboard-content">
+        <div id="searchResults" class="grid-display"></div>
+      </div>
+    </section>
+
+    <div class="dashboard-content">
+      <section id="staffSection" class="section">
+        <h2
+          class="tab-active"
+          style="display: inline-block; margin-bottom: 20px"
+        >
+          Transport Staff (Drivers)
+        </h2>
+        <div id="staffList" class="grid-display"></div>
+      </section>
+
+      <section id="studentBusSection" class="section">
+        <h2
+          class="tab-active"
+          style="display: inline-block; margin-bottom: 20px"
+        >
+          Student Bus Routes
+        </h2>
+        <div id="studentBusList" class="grid-display"></div>
+      </section>
+
+      <section id="teacherBusSection" class="section">
+        <h2
+          class="tab-active"
+          style="display: inline-block; margin-bottom: 20px"
+        >
+          Teacher Bus Routes
+        </h2>
+        <div id="teacherBusList" class="grid-display"></div>
+      </section>
+
+      <section id="notificationsSection" class="section">
+        <h2
+          class="tab-active"
+          style="display: inline-block; margin-bottom: 20px"
+        >
+          Updates & Notifications
+        </h2>
+        <div id="notificationsList"></div>
+      </section>
+
+      <section id="complaintsSection" class="section">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px">
+          <div>
+            <h2
+              class="tab-active"
+              style="display: inline-block; margin-bottom: 20px"
+            >
+              Submit a Complaint
+            </h2>
+            <form onsubmit="submitComplaint(event)">
+              <textarea
+                id="complaintMessage"
+                placeholder="Describe your issue..."
+                rows="5"
+                required
+              ></textarea>
+              <button
+                type="submit"
+                class="btn-complaint"
+                style="margin-top: 15px; width: 100%"
+              >
+                Submit Complaint
+              </button>
+            </form>
+          </div>
+          <div>
+            <h2
+              class="tab-active"
+              style="display: inline-block; margin-bottom: 20px"
+            >
+              Your History
+            </h2>
+            <div id="complaintsList"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+      function quickFill(val) {
+        document.getElementById("searchInput").value = val;
+        searchBus();
+      }
+      window.onload = () => {
+        if (typeof checkAuthAndLoad === "function") checkAuthAndLoad();
+      };
+    </script>
+  </body>
+</html>

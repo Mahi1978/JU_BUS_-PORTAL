@@ -1,0 +1,493 @@
+
+:root {
+    --primary-red: #e31c24;
+    --dark-red: #c11219;
+    --bg-light: #f4f7f9;
+    --white: #ffffff;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: var(--bg-light);
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* --- Navigation BASE (Shared Layout) --- */
+.navbar, .auth-nav {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 60px;
+    z-index: 1000;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand, .nav-logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.navbar-brand span, .nav-logo span { 
+    color: var(--primary-red); 
+}
+
+.navbar-links { 
+    display: flex; 
+    gap: 20px; 
+    align-items: center; 
+}
+
+.navbar-links a {
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.logout-btn {
+    background: var(--primary-red) !important;
+    padding: 8px 22px;
+    border-radius: 20px;
+    color: white !important;
+    font-weight: 600;
+}
+
+/* --- STYLE A: Login Page (Transparent & White Text) --- */
+.auth-page .navbar {
+    position: absolute;
+    top: 0;
+    background: transparent;
+}
+
+.auth-page .navbar-brand, 
+.auth-page .navbar-links a {
+    color: white !important;
+}
+
+.auth-page .navbar-links a:hover {
+    color: var(--primary-red) !important;
+}
+
+/* --- STYLE B: Dashboard Page (White Background & Dark Text) --- */
+.dashboard-page .navbar {
+    position: sticky; /* Stays at the top when you scroll routes */
+    top: 0;
+    background: #ffffff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-bottom: 2px solid #f1f1f1;
+}
+
+.dashboard-page .navbar-brand, 
+.dashboard-page .navbar-links a {
+    color: #333333 !important; /* Dark grey for visibility on white */
+    font-weight: 600;
+}
+
+.dashboard-page .navbar-links a:hover {
+    color: var(--primary-red) !important;
+}
+
+/* --- Hero Sections --- */
+.auth-hero, .hero-section {
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    position: relative;
+}
+
+/* --- Cards & Layout --- */
+.auth-wrapper, .search-card-container {
+    background: white;
+    width: 90%;
+    max-width: 900px;
+    margin: -100px auto 50px auto;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: var(--shadow);
+    position: relative;
+    z-index: 10;
+}
+
+.dashboard-content {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.section { display: none; }
+.section.active { display: block; animation: fadeIn 0.5s; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* --- Forms & Buttons --- */
+.auth-tabs, .card-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eee;
+}
+
+.tab-btn, .tab-active {
+    padding: 10px 25px;
+    background: none;
+    border: none;
+    font-weight: 700;
+    color: #666;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-btn.active, .tab-active {
+    color: var(--primary-red);
+    border-bottom-color: var(--primary-red);
+}
+
+.form-group label, .input-box label {
+    color: var(--primary-red);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 5px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.btn-submit, .btn-search-bdt, .btn-complaint {
+    background: var(--primary-red);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-submit:hover, .btn-search-bdt:hover { background: var(--dark-red); transform: translateY(-2px); }
+
+/* --- Search Elements --- */
+.search-form-row { display: flex; gap: 15px; align-items: flex-end; }
+.input-box { flex: 1; }
+.tag {
+    display: inline-block;
+    background: #f1f3f6;
+    padding: 5px 15px;
+    border-radius: 20px;
+    margin: 10px 5px 0 0;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+/* --- Data Displays --- */
+.bus-card, .staff-card, .notification-item, .complaint-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--primary-red);
+}
+
+.grid-display {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* Container Setup */
+.auth-page {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    background: #fdfdfd;
+}
+
+.split-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* Left Side Slider */
+.slider-side {
+    flex: 1.2;
+    position: relative;
+    overflow: hidden;
+    color: white;
+}
+
+.slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+    filter: brightness(0.8);
+}
+
+.slide.active { opacity: 1; }
+
+.slider-content {
+    position: relative;
+    z-index: 5;
+    padding: 60px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo-area { font-size: 1.5rem; font-weight: 700; }
+.logo-area span { color: var(--primary-red); }
+
+.slider-side h1 {
+    font-size: 3rem;
+    max-width: 500px;
+    line-height: 1.2;
+    margin-bottom: 100px;
+}
+
+.slider-controls {
+    position: absolute;
+    bottom: 40px;
+    left: 60px;
+    z-index: 10;
+    display: flex;
+    gap: 15px;
+}
+
+.slider-controls button {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid white;
+    color: white;
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+.slider-controls button:hover { background: white; color: black; }
+
+/* Right Side Form */
+.form-side {
+    flex: 0.8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.form-container { width: 100%; max-width: 400px; }
+
+.welcome-text h2 { font-size: 2rem; margin-bottom: 5px; }
+.welcome-text p { color: #777; margin-bottom: 30px; }
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 25px;
+    border: none;
+}
+
+.tab-btn {
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 12px;
+    background: #fff;
+    font-weight: 600;
+}
+
+.tab-btn.active {
+    border-color: var(--primary-red);
+    color: var(--primary-red);
+    background: #fff5f5;
+}
+
+.btn-submit {
+    width: 100%;
+    margin-top: 20px;
+    border-radius: 5px;
+}
+
+.footer-note {
+    margin-top: 40px;
+    font-size: 0.8rem;
+    color: #ccc;
+    text-align: right;
+}
+:root {
+    --primary-red: #e31c24;
+    --dark-red: #c11219;
+    --text-dark: #212529;
+    --text-muted: #6c757d;
+    --input-bg: #eef3ff; /* Shohoz-specific input tint */
+    --border-light: #dee2e6;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+body, html {
+    margin: 0; padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #ffffff;
+    height: 100vh;
+    overflow-x: hidden;
+}
+
+/* --- HOMEPAGE SPECIFIC (Shohoz Layout) --- */
+.split-container { display: flex; height: 100vh; }
+
+.slider-side {
+    flex: 1.1;
+    position: relative;
+    margin: 20px;
+    border-radius: 0 100px 100px 0; /* The "D" Curve */
+    overflow: hidden;
+    box-shadow: 5px 0 25px rgba(0,0,0,0.05);
+}
+
+.slide {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    opacity: 0; transition: opacity 1.5s ease-in-out;
+}
+.slide.active { opacity: 1; }
+
+.slider-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    padding: 50px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+}
+
+.slider-content h1 {
+    color: white; font-size: 3rem; font-weight: 700; line-height: 1.1; margin-bottom: 20px;
+}
+.slider-content span { color: var(--primary-red); }
+
+.slider-controls { display: flex; gap: 12px; }
+.ctrl-btn {
+    background: rgba(255,255,255,0.15); border: 1px solid white;
+    color: white; width: 45px; height: 45px; border-radius: 50%;
+    cursor: pointer; transition: 0.3s;
+}
+.ctrl-btn:hover { background: white; color: black; }
+
+.form-side {
+    flex: 0.9;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    position: relative; padding: 40px;
+}
+
+.brand-header {
+    position: absolute; top: 40px; right: 50px;
+    font-weight: 700; font-size: 1.4rem;
+}
+.brand-text { color: var(--primary-red); }
+
+/* --- INPUTS & BUTTONS (Shared with Auth) --- */
+.form-group { margin-bottom: 18px; }
+.form-group label {
+    display: block; font-size: 0.75rem; font-weight: 700;
+    color: var(--primary-red); text-transform: uppercase; margin-bottom: 6px;
+}
+
+input, select, textarea {
+    width: 100%; padding: 14px; border: 1px solid transparent;
+    border-radius: 6px; background-color: var(--input-bg);
+    font-size: 1rem; box-sizing: border-box; transition: 0.3s;
+}
+
+input:focus { border-color: var(--primary-red); background: #fff; outline: none; }
+
+.btn-submit {
+    width: fit-content; min-width: 180px; padding: 14px 28px;
+    background: var(--primary-red); color: white; border: none;
+    border-radius: 6px; font-weight: 700; cursor: pointer;
+    transition: 0.3s;
+}
+.btn-submit:hover { background: var(--dark-red); transform: translateY(-2px); }
+
+/* --- DASHBOARD PRESERVATION --- */
+.dashboard-content { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
+.section { display: none; }
+.section.active { display: block; animation: fadeIn 0.5s; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.bus-card, .staff-card, .notification-item, .complaint-card {
+    background: white; padding: 20px; border-radius: 10px;
+    margin-bottom: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--primary-red);
+}
+
+.grid-display {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.auth-form { display: none; }
+.auth-form.active { display: block; }
+/* Ensure the slider container has a height and position */
+.slider-side {
+    position: relative;
+    flex: 1.2;
+    margin: 20px;
+    border-radius: 0 100px 100px 0;
+    overflow: hidden;
+    height: calc(100vh - 40px); /* Fill screen minus margins */
+}
+
+/* Base style for all slides */
+.slide {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0; /* Hidden by default */
+    transition: opacity 1.5s ease-in-out; /* This is the transition! */
+    z-index: 1;
+}
+
+/* Only the active slide is visible */
+.slide.active {
+    opacity: 1;
+    z-index: 2;
+}
+
+/* Ensure content stays on top of images */
+.slider-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px;
+}
